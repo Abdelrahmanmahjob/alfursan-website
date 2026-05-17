@@ -1,0 +1,210 @@
+﻿ظû▓ Next.js 16.2.6 (Turbopack)
+
+  Creating an optimized production build ...
+node.exe : Found 1 warning while optimizing 
+generated CSS:
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" 
+"C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (F 
+   ound 1 warning... generated CSS::String) [  
+  ], RemoteException
+    + FullyQualifiedErrorId : NativeCommandErr 
+   or
+ 
+
+[2mظ¤é   initial-value: 0;[22m
+[2mظ¤é }[22m
+[2mظ¤é[22m @import url('https://fonts.googlea
+pis.com/css2?family=Cairo:wght@300;400;500;600;
+700;800;900&family=Tajawal:wght@300;400;500;700
+;800;900&display=swap');
+[2mظ¤[22m        [33m[2m^--[22m @import 
+rules must precede all rules aside from 
+@charset and @layer statements[39m
+[2mظ¤[22m
+[2mظ¤é :root {[22m
+[2mظ¤é   --font-sans: 'Cairo', 'Tajawal', 
+sans-serif;[22m
+
+
+> Build error occurred
+Error: Turbopack build failed with 4 errors:
+./src/components/sections/TeamSection.tsx:7:1
+Export Linkedin doesn't exist in target module
+  [90m 5 |[0m [36mimport[0m { 
+[33mScrollTrigger[0m } [36mfrom[0m 
+[32m'gsap/ScrollTrigger'[0m;
+  [90m 6 |[0m [36mimport[0m { motion } 
+[36mfrom[0m [32m'framer-motion'[0m;
+[31m[1m>[0m [90m 7 |[0m [36mimport[0m { 
+[33mLinkedin[0m, [33mTwitter[0m, 
+[33mMail[0m } [36mfrom[0m 
+[32m'lucide-react'[0m;
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m 8 |[0m
+  [90m 9 |[0m 
+gsap.registerPlugin([33mScrollTrigger[0m);
+  [90m10 |[0m
+
+The export Linkedin was not found in module [pr
+oject]/node_modules/lucide-react/dist/esm/lucid
+e-react.mjs [app-client] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known 
+(It doesn't have dynamic exports). So it's 
+known statically that the requested export 
+doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/components/sections/TeamSection.tsx 
+[Client Component Browser]
+    ./src/app/page.tsx [Client Component 
+Browser]
+    ./src/app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/components/sections/TeamSection.tsx 
+[Client Component SSR]
+    ./src/app/page.tsx [Client Component SSR]
+    ./src/app/page.tsx [Server Component]
+
+
+./src/components/sections/TeamSection.tsx:7:1
+Export Linkedin doesn't exist in target module
+  [90m 5 |[0m [36mimport[0m { 
+[33mScrollTrigger[0m } [36mfrom[0m 
+[32m'gsap/ScrollTrigger'[0m;
+  [90m 6 |[0m [36mimport[0m { motion } 
+[36mfrom[0m [32m'framer-motion'[0m;
+[31m[1m>[0m [90m 7 |[0m [36mimport[0m { 
+[33mLinkedin[0m, [33mTwitter[0m, 
+[33mMail[0m } [36mfrom[0m 
+[32m'lucide-react'[0m;
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m 8 |[0m
+  [90m 9 |[0m 
+gsap.registerPlugin([33mScrollTrigger[0m);
+  [90m10 |[0m
+
+The export Linkedin was not found in module [pr
+oject]/node_modules/lucide-react/dist/esm/lucid
+e-react.mjs [app-ssr] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known 
+(It doesn't have dynamic exports). So it's 
+known statically that the requested export 
+doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/components/sections/TeamSection.tsx 
+[Client Component Browser]
+    ./src/app/page.tsx [Client Component 
+Browser]
+    ./src/app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/components/sections/TeamSection.tsx 
+[Client Component SSR]
+    ./src/app/page.tsx [Client Component SSR]
+    ./src/app/page.tsx [Server Component]
+
+
+./src/components/sections/TeamSection.tsx:7:1
+Export Twitter doesn't exist in target module
+  [90m 5 |[0m [36mimport[0m { 
+[33mScrollTrigger[0m } [36mfrom[0m 
+[32m'gsap/ScrollTrigger'[0m;
+  [90m 6 |[0m [36mimport[0m { motion } 
+[36mfrom[0m [32m'framer-motion'[0m;
+[31m[1m>[0m [90m 7 |[0m [36mimport[0m { 
+[33mLinkedin[0m, [33mTwitter[0m, 
+[33mMail[0m } [36mfrom[0m 
+[32m'lucide-react'[0m;
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m 8 |[0m
+  [90m 9 |[0m 
+gsap.registerPlugin([33mScrollTrigger[0m);
+  [90m10 |[0m
+
+The export Twitter was not found in module [pro
+ject]/node_modules/lucide-react/dist/esm/lucide
+-react.mjs [app-client] (ecmascript).
+Did you mean to import Timer?
+All exports of the module are statically known 
+(It doesn't have dynamic exports). So it's 
+known statically that the requested export 
+doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/components/sections/TeamSection.tsx 
+[Client Component Browser]
+    ./src/app/page.tsx [Client Component 
+Browser]
+    ./src/app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/components/sections/TeamSection.tsx 
+[Client Component SSR]
+    ./src/app/page.tsx [Client Component SSR]
+    ./src/app/page.tsx [Server Component]
+
+
+./src/components/sections/TeamSection.tsx:7:1
+Export Twitter doesn't exist in target module
+  [90m 5 |[0m [36mimport[0m { 
+[33mScrollTrigger[0m } [36mfrom[0m 
+[32m'gsap/ScrollTrigger'[0m;
+  [90m 6 |[0m [36mimport[0m { motion } 
+[36mfrom[0m [32m'framer-motion'[0m;
+[31m[1m>[0m [90m 7 |[0m [36mimport[0m { 
+[33mLinkedin[0m, [33mTwitter[0m, 
+[33mMail[0m } [36mfrom[0m 
+[32m'lucide-react'[0m;
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m 8 |[0m
+  [90m 9 |[0m 
+gsap.registerPlugin([33mScrollTrigger[0m);
+  [90m10 |[0m
+
+The export Twitter was not found in module [pro
+ject]/node_modules/lucide-react/dist/esm/lucide
+-react.mjs [app-ssr] (ecmascript).
+Did you mean to import Timer?
+All exports of the module are statically known 
+(It doesn't have dynamic exports). So it's 
+known statically that the requested export 
+doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./src/components/sections/TeamSection.tsx 
+[Client Component Browser]
+    ./src/app/page.tsx [Client Component 
+Browser]
+    ./src/app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/components/sections/TeamSection.tsx 
+[Client Component SSR]
+    ./src/app/page.tsx [Client Component SSR]
+    ./src/app/page.tsx [Server Component]
+
+
+    at <unknown> 
+(./src/components/sections/TeamSection.tsx:7:1)
+    at <unknown> 
+(./src/components/sections/TeamSection.tsx:7:1)
+    at <unknown> 
+(./src/components/sections/TeamSection.tsx:7:1)
+    at <unknown> 
+(./src/components/sections/TeamSection.tsx:7:1)

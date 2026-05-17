@@ -1,0 +1,100 @@
+
+> alfursan-site@0.1.0 build
+> next build
+
+▲ Next.js 16.2.6 (Turbopack)
+
+  Creating an optimized production build ...
+
+<--- Last few GCs --->
+
+[30532:00000237B7594000]      161 ms: Mark-Compact 5.7 (7.1) -> 5.5 (7.1) MB, pooled: 0.0 MB, 3.46 / 0.00 ms (average mu = 0.953, current mu = 0.968) allocation failure; GC in old space requested
+[30532:00000237B7594000]      164 ms: Mark-Compact 5.5 (7.1) -> 5.4 (7.1) MB, pooled: 0.0 MB, 3.13 / 0.00 ms (average mu = 0.913, current mu = 0.098) allocation failure; GC in old space requested
+
+FATAL ERROR: MarkCompactCollector: young object promotion failed Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 00007FF6ED1E9706 
+ 2: 00007FF6EDD894C7 
+ 3: 00007FF6EDB99407 
+ 4: 00007FF6EDB78EDF 
+ 5: 00007FF6EDB6D6AC 
+ 6: 00007FF6EDB6D35B 
+ 7: 00007FF6EDB6CF81 
+ 8: 00007FF6EDB7E878 
+ 9: 00007FF6EE60C1CD 
+10: 00007FF6EE60C682 
+11: 00007FF6EDB70121 
+12: 00007FF6EDB577F5 
+13: 00007FF6EDB51744 
+14: 00007FF6EDB9BC1A 
+15: 00007FF6EDB9B0F6 
+16: 00007FF6EDBAD22E 
+17: 00007FF6EDBACD4B 
+18: 00007FF6EF32F56D 
+19: 00007FF6EDB96D38 
+20: 00007FF6EDB96A46 
+21: 00007FF6EDC1EB69 
+22: 00007FF6ED7BF9E2 
+23: 00000237EFD3B93A 
+
+
+#
+# Fatal process out of memory: Re-embedded builtins: set permissions
+#
+----- Native stack trace -----
+
+ 1: 00007FF6ED1375CD 
+ 2: 00007FF6EE5A5E46 
+ 3: 00007FF6EDD894A6 
+ 4: 00007FF6EDC034CE 
+ 5: 00007FF6EDC3769F 
+ 6: 00007FF6EDC3815C 
+ 7: 00007FF6EDC38C02 
+ 8: 00007FF6ED75E723 
+ 9: 00007FF6EDDB56F6 
+10: 00007FF6ED303F50 
+11: 00007FF6ED0399B9 
+12: 00007FF6ED038C79 
+13: 00007FF6ED042920 
+14: 00007FF6EDDDFE16 
+15: 00007FF6EF34AFB3 
+16: 00007FFBE7FF259D BaseThreadInitThunk+29
+17: 00007FFBE9E0AF78 RtlUserThreadStart+40
+
+> Build error occurred
+Error: Turbopack build failed with 2 errors:
+./src/components/sections/TeamSection.tsx:7:1
+Module not found: Can't resolve 'react-icons/fa'
+  [90m 5 |[0m [36mimport[0m { [33mScrollTrigger[0m } [36mfrom[0m [32m"gsap/ScrollTrigger"[0m;
+  [90m 6 |[0m [36mimport[0m { motion } [36mfrom[0m [32m"framer-motion"[0m;
+[31m[1m>[0m [90m 7 |[0m [36mimport[0m { [33mFaLinkedin[0m, [33mFaTwitter[0m } [36mfrom[0m [32m"react-icons/fa"[0m;
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m 8 |[0m [36mimport[0m { [33mMdEmail[0m } [36mfrom[0m [32m"react-icons/md"[0m;
+  [90m 9 |[0m
+  [90m10 |[0m gsap.registerPlugin([33mScrollTrigger[0m);
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+./src/components/sections/TeamSection.tsx:8:1
+Module not found: Can't resolve 'react-icons/md'
+  [90m 6 |[0m [36mimport[0m { motion } [36mfrom[0m [32m"framer-motion"[0m;
+  [90m 7 |[0m [36mimport[0m { [33mFaLinkedin[0m, [33mFaTwitter[0m } [36mfrom[0m [32m"react-icons/fa"[0m;
+[31m[1m>[0m [90m 8 |[0m [36mimport[0m { [33mMdEmail[0m } [36mfrom[0m [32m"react-icons/md"[0m;
+  [90m   |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m 9 |[0m
+  [90m10 |[0m gsap.registerPlugin([33mScrollTrigger[0m);
+  [90m11 |[0m
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+    at <unknown> (./src/components/sections/TeamSection.tsx:7:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
+    at <unknown> (./src/components/sections/TeamSection.tsx:8:1)
+    at <unknown> (https://nextjs.org/docs/messages/module-not-found)
