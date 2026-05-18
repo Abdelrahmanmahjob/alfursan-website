@@ -23,6 +23,22 @@
   --overlay-dark: rgba(0, 0, 0, 0.75);
   --overlay-darker: rgba(0, 0, 0, 0.85);
 
+  /* Spacing system — 8px base scale */
+  --container-max: 1200px;
+  --container-padding: clamp(1.5rem, 5vw, 3.5rem);
+  --section-py: clamp(5rem, 12vw, 8rem);
+  --section-py-compact: clamp(4rem, 8vw, 6.5rem);
+  --section-header-mb: clamp(3rem, 6vw, 5rem);
+  --stack-xs: 0.5rem;
+  --stack-sm: clamp(0.75rem, 1.5vw, 1rem);
+  --stack-md: clamp(1.25rem, 2.5vw, 1.75rem);
+  --stack-lg: clamp(2rem, 4vw, 3rem);
+  --stack-xl: clamp(3rem, 5vw, 4.5rem);
+  --card-padding: clamp(1.75rem, 3vw, 2.5rem);
+  --nav-height: 88px;
+  --nav-py: clamp(1.125rem, 2.5vw, 1.5rem);
+  --nav-py-scrolled: 0.875rem;
+
   /* shadcn tokens */
   --destructive: #e33b2e;
   --primary-foreground: #ffffff;
@@ -54,6 +70,14 @@
   --color-border: var(--border);
   --font-sans: var(--font-sans);
   --font-heading: var(--font-heading);
+
+  /* Tailwind spacing tokens */
+  --spacing-section: var(--section-py);
+  --spacing-section-compact: var(--section-py-compact);
+  --spacing-container: var(--container-padding);
+  --spacing-stack-md: var(--stack-md);
+  --spacing-stack-lg: var(--stack-lg);
+  --spacing-card: var(--card-padding);
 }
 
 /* ==============================
@@ -62,13 +86,12 @@
 
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
+  scroll-padding-top: var(--nav-height);
 }
 
 body {
@@ -79,6 +102,182 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+/* ==============================
+   LAYOUT UTILITIES
+   ============================== */
+
+.site-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+.site-container-narrow {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+.section-padding {
+  padding-block: var(--section-py);
+}
+
+.section-padding-compact {
+  padding-block: var(--section-py-compact);
+}
+
+.section-header-spacing {
+  margin-bottom: var(--section-header-mb);
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: var(--stack-sm);
+  margin-bottom: var(--stack-md);
+}
+
+.section-label-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--stack-sm);
+  margin-bottom: var(--stack-md);
+}
+
+.gap-grid {
+  gap: var(--stack-lg);
+}
+
+.gap-stack {
+  gap: var(--stack-md);
+}
+
+.gap-stack-lg {
+  gap: var(--stack-lg);
+}
+
+.card-padding {
+  padding: var(--card-padding);
+}
+
+.hero-inner {
+  padding-top: calc(var(--nav-height) + var(--stack-xl));
+  padding-bottom: var(--stack-xl);
+}
+
+.nav-bar {
+  padding-block: var(--nav-py);
+}
+
+.nav-bar-scrolled {
+  padding-block: var(--nav-py-scrolled);
+}
+
+.mb-stack-sm {
+  margin-bottom: var(--stack-sm);
+}
+
+.mb-stack-md {
+  margin-bottom: var(--stack-md);
+}
+
+.mb-stack-lg {
+  margin-bottom: var(--stack-lg);
+}
+
+.mb-stack-xl {
+  margin-bottom: var(--stack-xl);
+}
+
+.mt-stack-md {
+  margin-top: var(--stack-md);
+}
+
+.mt-stack-lg {
+  margin-top: var(--stack-lg);
+}
+
+.pt-stack-md {
+  padding-top: var(--stack-md);
+}
+
+.pb-stack-sm {
+  padding-bottom: var(--stack-sm);
+}
+
+.py-stack-md {
+  padding-block: var(--stack-md);
+}
+
+.card-padding-compact {
+  padding: var(--stack-md) var(--card-padding);
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--stack-sm);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  border-radius: 0.375rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@utility btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+@utility btn-sm {
+  padding: 0.75rem 1.5rem;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: scale(1.03);
+}
+
+.btn-outline {
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Small reusable badge/pill utilities used across the site */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 0.375rem;
+  background: var(--primary);
+  color: #fff;
+}
+
+.pill-lg {
+  padding: 1.25rem 2.5rem;
+  border-radius: 9999px;
+  font-weight: 700;
+}
+
+.pill-sm {
+  padding: 0.6rem 1rem;
+  border-radius: 9999px;
+  font-weight: 600;
 }
 
 /* ==============================

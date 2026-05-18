@@ -1,13 +1,13 @@
-"use client";
+"use client"
 
-import React, { useRef, useEffect } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion } from "framer-motion";
-import { FaLinkedin, FaTwitter } from "react-icons/fa";
-import { MdEmail } from "react-icons/md";
+import React, { useRef, useEffect } from "react"
+import { gsap } from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { motion } from "framer-motion"
+import { FaLinkedin, FaTwitter } from "react-icons/fa"
+import { MdEmail } from "react-icons/md"
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger)
 
 const team = [
   {
@@ -38,15 +38,15 @@ const team = [
       "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80",
     description: "تصميم إنشائي متقدم يجمع بين الأمان والجمال",
   },
-];
+]
 
 export default function TeamSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const headingRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null)
+  const headingRef = useRef<HTMLDivElement>(null)
+  const cardsRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (!sectionRef.current) return;
+    if (!sectionRef.current) return
     const ctx = gsap.context(() => {
       gsap.fromTo(
         headingRef.current,
@@ -62,10 +62,10 @@ export default function TeamSection() {
             toggleActions: "play none none reverse",
           },
         },
-      );
+      )
 
       if (cardsRef.current) {
-        const cards = cardsRef.current.querySelectorAll(".team-card");
+        const cards = cardsRef.current.querySelectorAll(".team-card")
         gsap.fromTo(
           cards,
           { y: 80, opacity: 0, rotateY: 15 },
@@ -82,23 +82,23 @@ export default function TeamSection() {
               toggleActions: "play none none reverse",
             },
           },
-        );
+        )
       }
-    }, sectionRef);
-    return () => ctx.revert();
-  }, []);
+    }, sectionRef)
+    return () => ctx.revert()
+  }, [])
 
   return (
-    <section ref={sectionRef} id="team" className="py-24 md:py-32 relative">
-      <div className="max-w-[1400px] mx-auto px-5 md:px-10">
+    <section ref={sectionRef} id="team" className="section-padding relative">
+      <div className="site-container">
         {/* Heading */}
-        <div ref={headingRef} className="text-center mb-16 md:mb-20">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <div className="w-10 h-[2px] bg-primary" />
+        <div ref={headingRef} className="text-center section-header-spacing">
+          <div className="section-label-center">
+            <div className="w-10 h-0.5 bg-primary" />
             <span className="text-primary text-sm font-bold tracking-wider">
               فريقنا
             </span>
-            <div className="w-10 h-[2px] bg-primary" />
+            <div className="w-10 h-0.5 bg-primary" />
           </div>
           <h2
             className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-[1.1]"
@@ -113,26 +113,26 @@ export default function TeamSection() {
         {/* Cards */}
         <div
           ref={cardsRef}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-grid"
         >
           {team.map((member, index) => (
             <motion.div
               key={index}
               whileHover={{ y: -12 }}
               transition={{ duration: 0.3 }}
-              className="team-card group relative bg-surface-card border border-border-color rounded overflow-hidden"
+              className="team-card group relative bg-surface-card  rounded overflow-hidden"
             >
               {/* Image */}
-              <div className="relative aspect-[3/4] overflow-hidden">
+              <div className="relative aspect-3/4 overflow-hidden">
                 <img
                   src={member.image}
                   alt={member.name}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent" />
 
                 {/* Social icons overlay */}
-                <div className="absolute bottom-4 right-4 flex gap-2 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
+                {/* <div className="absolute bottom-4 right-4 flex gap-2 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
                   <a
                     href="#"
                     className="w-9 h-9 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white hover:bg-primary transition-colors"
@@ -151,7 +151,7 @@ export default function TeamSection() {
                   >
                     <MdEmail />
                   </a>
-                </div>
+                </div> */}
 
                 {/* Name on image */}
                 <div className="absolute bottom-4 left-4 right-16">
@@ -168,18 +168,18 @@ export default function TeamSection() {
               </div>
 
               {/* Description */}
-              <div className="p-5">
+              <div className="card-padding-compact">
                 <p className="text-text-muted text-sm leading-relaxed">
                   {member.description}
                 </p>
               </div>
 
               {/* Top accent */}
-              <div className="absolute top-0 right-0 w-0 h-[3px] bg-primary transition-all duration-500 group-hover:w-full" />
+              <div className="absolute top-0 right-0 w-0 h-0.75 bg-primary transition-all duration-500 group-hover:w-full" />
             </motion.div>
           ))}
         </div>
       </div>
     </section>
-  );
+  )
 }
