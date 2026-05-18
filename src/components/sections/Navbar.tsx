@@ -4,6 +4,8 @@ import React, { useEffect, useRef, useState } from "react"
 import { gsap } from "gsap"
 import { AnimatePresence, motion } from "framer-motion"
 import { Phone, Menu, X } from "lucide-react"
+import { usePathname } from "next/navigation"
+import Link from "next/link"
 
 const navLinks = [
   { label: "الرئيسية", href: "#hero" },
@@ -16,6 +18,10 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
+  const [pendingScroll, setPendingScroll] = useState<string | null>(null)
+
+  const pathname = usePathname()
+
   const navRef = useRef<HTMLElement | null>(null)
   const logoRef = useRef<HTMLDivElement | null>(null)
   const linksContainerRef = useRef<HTMLDivElement | null>(null)
@@ -53,27 +59,42 @@ export default function Navbar() {
     return () => ctx.revert()
   }, [])
 
+  const executeScroll = (targetId: string) => {
+    const target = document.querySelector(targetId)
+    if (target) {
+      const elementPosition =
+        target.getBoundingClientRect().top + window.scrollY
+      const offsetPosition = elementPosition - 80
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth",
+      })
+    }
+  }
+
+  useEffect(() => {
+    if (pathname === "/" && window.location.hash) {
+      setTimeout(() => {
+        executeScroll(window.location.hash)
+      }, 300)
+    }
+  }, [pathname])
+
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
   ) => {
-    e.preventDefault()
-    setIsOpen(false)
-    const target = document.querySelector(href)
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" })
-      try {
-        history.pushState(null, "", href)
-      } catch (err) {
-        /* ignore */
+    if (pathname === "/") {
+      e.preventDefault()
+
+      if (isOpen) {
+        setPendingScroll(href)
+        setIsOpen(false)
+      } else {
+        executeScroll(href)
       }
     } else {
-      // fallback: set location hash to attempt navigation
-      try {
-        window.location.hash = href
-      } catch (err) {
-        /* ignore */
-      }
+      setIsOpen(false)
     }
   }
 
@@ -116,15 +137,15 @@ export default function Navbar() {
           className="hidden lg:flex items-center gap-8"
         >
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.href}
-              href={link.href}
+              href={pathname === "/" ? link.href : `/${link.href}`}
               onClick={(e) => handleNavClick(e, link.href)}
               className="inline-block text-sm font-medium text-text-secondary hover:text-primary transition-colors duration-300 relative group"
             >
               {link.label}
               <span className="absolute -bottom-1 right-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
-            </a>
+            </Link>
           ))}
         </div>
 
@@ -149,7 +170,14 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Menu */}
-      <AnimatePresence>
+      <AnimatePresence
+        onExitComplete={() => {
+          if (pendingScroll) {
+            executeScroll(pendingScroll)
+            setPendingScroll(null)
+          }
+        }}
+      >
         {isOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
@@ -160,17 +188,20 @@ export default function Navbar() {
           >
             <div className="site-container py-6 flex flex-col gap-4">
               {navLinks.map((link, i) => (
-                <motion.a
+                <motion.div
                   key={link.href}
-                  href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
                   initial={{ opacity: 0, x: 30 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.08 }}
-                  className="block text-lg font-medium text-text-secondary hover:text-primary transition-colors py-2 border-b border-border-color/20"
+                  transition={{ delay: i * 0.04 }}
                 >
-                  {link.label}
-                </motion.a>
+                  <Link
+                    href={pathname === "/" ? link.href : `/${link.href}`}
+                    onClick={(e) => handleNavClick(e, link.href)}
+                    className="block text-lg font-medium text-text-secondary hover:text-primary transition-colors py-2 border-b border-border-color/20"
+                  >
+                    {link.label}
+                  </Link>
+                </motion.div>
               ))}
               <a
                 href="tel:+966500000000"

@@ -16,7 +16,7 @@ export default function ConsultationSection() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         contentRef.current,
-        { y: 60, opacity: 1 },
+        { y: 60, opacity: 0 },
         {
           y: 0,
           opacity: 1,
